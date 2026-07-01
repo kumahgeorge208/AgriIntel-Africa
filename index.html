@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AgriIntel Africa - Home</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Home profile custom layout styling */
+        .welcome-hero {
+            background: #ffffff;
+            padding: 32px;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+            margin-bottom: 24px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+        
+        .welcome-hero h1 {
+            font-size: 2.2rem;
+            color: #1e293b;
+            margin: 0 0 12px 0;
+            font-weight: 800;
+        }
+
+        .welcome-hero .tagline {
+            font-size: 1.1rem;
+            color: #16a34a;
+            font-weight: 700;
+            margin: 0 0 16px 0;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .motive-section {
+            background: #f8fafc;
+            border-left: 5px solid #22c55e;
+            padding: 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 24px 0;
+        }
+
+        .motive-section h3 {
+            margin: 0 0 8px 0;
+            color: #1e293b;
+            font-size: 1.2rem;
+        }
+
+        .meta-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 24px;
+        }
+
+        .meta-card {
+            background: #ffffff;
+            padding: 24px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .meta-card h3 {
+            margin: 0 0 12px 0;
+            font-size: 1.1rem;
+            color: #334155;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .meta-card ul {
+            margin: 0;
+            padding-left: 20px;
+            color: #475569;
+        }
+
+        .meta-card li {
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Shell Component -->
+        <div id="sidebar-box"></div>
+        
+        <div class="main-content">
+            <!-- Navbar Shell Component -->
+            <div id="navbar-box"></div>
+            
+            <main class="content-body">
+                <!-- Project Core Introduction & Branding -->
+                <div class="welcome-hero">
+                    <p class="tagline">Field Bridge Analytics</p>
+                    <h1>Welcome to AgriIntel Africa</h1>
+                    <p style="color: #475569; font-size: 1.1rem; line-height: 1.6; margin: 0;">
+                        An advanced agritech intelligence matrix designed to bridge data gaps across regional hubs. By monitoring historical yield fluctuations, economic distribution weightages, and labor movements, this platform translates raw multi-sector payloads into scannable indicators.
+                    </p>
+                </div>
+
+                <!-- Strategic Core Motive Panel -->
+                <div class="motive-section">
+                    <h3> The Core Project Motive: Monitoring Food Security in Africa</h3>
+                    <p style="color: #334155; margin: 0; line-height: 1.6; font-size: 1rem;">
+                        The foundational objective of this system is tracking and safeguarding <strong>Food Security across the African continent</strong>. By monitoring production parameters, environmental index anomalies, and regional land use allocations, AgriIntel constructs a <strong>Produce Footprint</strong>. This predictive footprint evaluates production stability against demographic demands, providing stakeholders with early data layers to combat systemic distribution supply shocks.
+                    </p>
+                </div>
+
+                <!-- Analytical Meta Profiles -->
+                <div class="meta-grid">
+                    <!-- Data Origin Sourcing Matrix -->
+                    <div class="meta-card">
+                        <h3> Verified Data Architecture</h3>
+                        <p style="color: #64748b; font-size: 0.9rem; margin: 0 0 12px 0;">Our analytical engine feeds directly from verified international databases in real time:</p>
+                        <ul>
+                            <li><strong>World Bank Group APIs:</strong> Live queries tracking historical national land parameters, GDP weight contributions, and shifting rural workforce variables.</li>
+                            <li><strong>FAOSTAT Baselines:</strong> Historical crop index references mapping regional multi-crop output trends.</li>
+                            <li><strong>Field Bridge Analytics:</strong> Localized data structures mapping cereal, root, and cash crop volumes.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Platform System Map -->
+                    <div class="meta-card">
+                        <h3> Available Modules</h3>
+                        <p style="color: #64748b; font-size: 0.9rem; margin: 0 0 12px 0;">Navigate using the control links in the sidebar to review system parameters:</p>
+                        <ul>
+                            <li><strong>Country Profile Explorer:</strong> Review live telemetry matrices and dynamic 10-year multi-crop split yields for core regional country hubs.</li>
+                            <li><strong>Production Data Engine:</strong> Filter volumetric yield timelines, analyze multi-crop share ratios, and view predictive regression models.</li>
+                        </ul>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeLayout } from './main.js';
+        
+        // Render identical navigational components across all pages
+        initializeLayout();
+    </script>
+</body>
+</html>

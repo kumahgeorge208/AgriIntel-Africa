@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AgriIntel Africa - Decision Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Leaflet GIS Mapping Framework CDN -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .dashboard-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; margin-top: 20px; }
+        .map-card { background: white; padding: 20px; border-radius: 12px; border: 1px solid #e2e8f0; }
+        #map { height: 450px; border-radius: 8px; width: 100%; z-index: 1; }
+        .stats-sidebar { display: flex; flex-direction: column; gap: 15px; }
+        .metric-mini-card { background: white; padding: 20px; border-radius: 10px; border-left: 5px solid #22c55e; box-shadow: 0 4px 6px rgba(0,0,0,0.02); }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <div id="sidebar-box"></div>
+        <div class="main-content">
+            <div id="navbar-box"></div>
+            
+            <main class="content-body">
+                <h2>Command Overview & Geographic Intelligence</h2>
+                <p>10-Year Agrarian Macroeconomic Performance Index Matrix.</p>
+
+                <div class="dashboard-grid">
+                    <!-- Geographic Leaflet Map Block -->
+                    <div class="map-card">
+                        <h3>Regional Production Map (West Africa Focus)</h3>
+                        <div id="map"></div>
+                    </div>
+
+                    <!-- Side Stream Analytics -->
+                    <div class="stats-sidebar">
+                        <div class="metric-mini-card">
+                            <h4>Sub-Saharan Land Allocation</h4>
+                            <h2 id="land-pct">Loading...</h2>
+                            <p>% of total land mass used for farming</p>
+                        </div>
+                        <div class="metric-mini-card" style="border-left-color: #3b82f6;">
+                            <h4>Agri contribution to GDP</h4>
+                            <h2 id="gdp-pct">Loading...</h2>
+                            <p>Direct economic value added share</p>
+                        </div>
+                        <div class="metric-mini-card" style="border-left-color: #eab308;">
+                            <h4>Rural Population Share</h4>
+                            <h2 id="pop-pct">Loading...</h2>
+                            <p>Demographic density index</p>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeLayout } from './main.js';
+        import { API, CODES } from './apis.js';
+
+        initializeLayout();
+
+        // Initialize Leaflet Map
+        const map = L.map('map').setView([7.9465, -1.0232], 5); // Focused on Ghana/West Africa hub
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap contributors'
+        }).addTo(map);
+
+        // Map Coordinates & Markers Dataset
+        const regionalHUBS = [
+            { name: "Ghana Hub (Cocoa & Cashew)", coords: [5.6037, -0.1870], desc: "Primary premium export logistics terminal." },
+            { name: "Nigeria Belt (Roots & Cereal)", coords: [9.0820, 8.6753], desc: "High density domestic production center." },
+            { name: "Kenya Zone (Horticulture & Lettuce)", coords: [-1.2921, 36.8219], desc: "East African high-value vegetable trade hub." }
+        ];
+
+        regionalHUBS.forEach(hub => {
+            L.marker(hub.coords).addTo(map)
+                .bindPopup(`<b>${hub.name}</b><br>${hub.desc}`);
+        });
+
+        // Load Macro KPIs
+        async function loadKPIs() {
+            document.getElementById('land-pct').innerText = (await API.getMetric(CODES.LAND)) + '%';
+            document.getElementById('gdp-pct').innerText = (await API.getMetric(CODES.GDP)) + '%';
+            document.getElementById('pop-pct').innerText = (await API.getMetric(CODES.POP)) + '%';
+        }
+
+        loadKPIs();
+    </script>
+</body>
+</html>

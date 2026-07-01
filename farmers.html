@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AgriIntel Africa - Agricultural Registries</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .directory-header {
+            margin-bottom: 24px;
+        }
+        .data-table-container {
+            background: #fff;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+        .data-table th {
+            background-color: #f8fafc;
+            color: #64748b;
+            padding: 16px;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .data-table td {
+            padding: 16px;
+            border-bottom: 1px solid #e2e8f0;
+            color: #334155;
+            font-size: 0.95rem;
+        }
+        .data-table tr:last-child td {
+            border-bottom: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Component Framework -->
+        <div id="sidebar-box"></div>
+        
+        <div class="main-content">
+            <!-- Navbar Component Framework -->
+            <div id="navbar-box"></div>
+            
+            <main class="content-body">
+                <div class="directory-header">
+                    <h2>National Agricultural Registries</h2>
+                    <p>Live macro-scale production indexes and human resource telemetry across sub-Saharan Africa.</p>
+                </div>
+
+                <!-- Live Data Table -->
+                <div class="data-table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>NATION</th>
+                                <th>AGRICULTURAL LAND AREA</th>
+                                <th>CROP PRODUCTION INDEX</th>
+                                <th>AGRI-SECTOR EMPLOYMENT</th>
+                            </tr>
+                        </thead>
+                        <tbody id="directory-tbody">
+                            <!-- Rows will slide in live from the API -->
+                            <tr id="loading-row"><td colspan="4" style="text-align:center; color:#94a3b8;">Harvesting live World Bank datasets...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeLayout } from './main.js';
+        import { API, CODES } from './apis.js';
+
+        // Set up template skeleton UI
+        initializeLayout();
+
+        // Target active production profiles
+        const countriesList = [
+            { id: "GHA", name: "Ghana" },
+            { id: "KEN", name: "Kenya" },
+            { id: "NGA", name: "Nigeria" },
+            { id: "ZAF", name: "South Africa" },
+            { id: "ETH", name: "Ethiopia" }
+        ];
+
+        async function populateRealWorldTable() {
+            const tbody = document.getElementById('directory-tbody');
+            
+            try {
+                // Fetch metrics across all nations concurrently
+                const rowsData = await Promise.all(countriesList.map(async (country) => {
+                    const land = await API.getMetric(CODES.LAND, country.id);
+                    const cropIndex = await API.getMetric(CODES.CROP_INDEX, country.id);
+                    const employment = await API.getMetric(CODES.AG_EMPLOYMENT, country.id);
+                    
+                    return {
+                        name: country.name,
+                        land: land !== "N/A" ? `${land}%` : "N/A",
+                        cropIndex: cropIndex !== "N/A" ? `${cropIndex}` : "N/A",
+                        employment: employment !== "N/A" ? `${employment}%` : "N/A"
+                    };
+                }));
+
+                // Clear the loading indicator row cleanly
+                tbody.innerHTML = "";
+
+                // Append the live records back into the DOM layout
+                rowsData.forEach(data => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td style="font-weight: 600; color: #1e293b;"> ${data.name}</td>
+                        <td>${data.land}</td>
+                        <td style="font-weight: 600; color: #16a34a;">${data.cropIndex}</td>
+                        <td>${data.employment} of total workforce</td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+
+            } catch (err) {
+                console.error("Failed to build agricultural directory table matrix", err);
+                tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; color:#ef4444;">Error mapping live endpoints.</td></tr>`;
+            }
+        }
+
+        // Fire request cycle on mounting event
+        populateRealWorldTable();
+    </script>
+</body>
+</html>
